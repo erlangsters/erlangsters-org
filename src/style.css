@@ -1,21 +1,49 @@
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/newsreader-italic-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/instrument-sans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --ink: #20151a;
-  --paper: #f8f2e7;
+  --ink: #211716;
+  --paper: #f6f0e4;
   --crimson: #a90533;
-  --line: #cec1b4;
-  --muted: #62555a;
-  --soft: #d9c9c5;
-  --dark-line: #59414a;
-  --serif: Georgia, 'Nimbus Roman', 'Times New Roman', serif;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --site-gutter: clamp(1.25rem, 5.6vw, 5.5rem);
-  --site-max: 76rem;
+  --line: #d7cbbd;
+  --muted: #61544f;
+  --home-ink: #171414;
+  --home-paper: #f5efdf;
+  --home-accent: #f2aab8;
+  --soft: #cbbab4;
+  --dark-line: #503e3d;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --site-gutter: clamp(1.25rem, 5.7vw, 6rem);
+  --site-max: 77.5rem;
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
   font-size: 100%;
   line-height: 1.6;
   font-weight: 400;
+  font-optical-sizing: auto;
   font-synthesis: none;
 }
 
@@ -29,13 +57,13 @@ body {
 }
 
 ::selection {
-  background: #a90533;
+  background: var(--crimson);
   color: var(--paper);
 }
 
 a {
   color: var(--crimson);
-  text-decoration-thickness: .075em;
+  text-decoration-thickness: .07em;
   text-underline-offset: .22em;
 }
 
@@ -49,7 +77,7 @@ a:hover {
 }
 
 .site--home :focus-visible {
-  outline-color: #ffb0c1;
+  outline-color: var(--home-accent);
 }
 
 main:focus {
@@ -68,8 +96,8 @@ img, svg {
 }
 
 .site--home {
-  color: var(--paper);
-  background: var(--ink);
+  color: var(--home-paper);
+  background: var(--home-ink);
 }
 
 .site > main {
@@ -84,8 +112,8 @@ img, svg {
 .eyebrow {
   color: var(--crimson);
   font-size: .875rem;
-  font-weight: 650;
-  letter-spacing: .13em;
+  font-weight: 620;
+  letter-spacing: .105em;
   line-height: 1.3;
   text-transform: uppercase;
 }
@@ -110,44 +138,49 @@ img, svg {
   justify-content: space-between;
   align-items: center;
   gap: 1rem 2rem;
-  min-height: 5.3rem;
+  min-height: 5.35rem;
   border-bottom: 1px solid var(--line);
 }
 
 .brand {
   display: inline-flex;
-  gap: .62rem;
+  gap: .58rem;
   align-items: center;
   flex-shrink: 0;
-  font-size: 1.53rem;
-  font-weight: 740;
+  font-size: 1.575rem;
+  font-weight: 660;
   line-height: 1;
-  letter-spacing: -.06em;
+  letter-spacing: -.053em;
   color: inherit;
   text-decoration: none;
 }
 
 .brand img {
-  width: 1.82rem;
-  height: 1.82rem;
+  width: 2rem;
+  height: 2rem;
 }
 
-.site-header__github,
 .site-nav,
 .site-footer nav {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: .4rem clamp(1.05rem, 3.2vw, 2.5rem);
+  gap: .45rem clamp(1.05rem, 3.25vw, 2.75rem);
 }
 
 .site-header__github,
 .site-nav a,
 .site-footer a {
   color: inherit;
-  font-size: .9rem;
-  font-weight: 560;
+  font-size: .94rem;
+  font-weight: 550;
   text-decoration: none;
+  text-underline-offset: .3em;
+}
+
+.site-header__github {
+  text-decoration: underline;
+  text-decoration-color: #907d76;
 }
 
 .site-header__github:hover,
@@ -155,6 +188,11 @@ img, svg {
 .site-footer a:hover,
 .site-nav [aria-current='page'] {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.site-header__github:hover {
+  text-decoration-color: currentColor;
 }
 
 .site-nav [aria-current='page'] {
@@ -166,11 +204,11 @@ img, svg {
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: .6rem 1.25rem;
-  padding-block: 1.25rem 1.6rem;
+  gap: .45rem 1.25rem;
+  padding-block: 1.3rem 1.6rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: .865rem;
+  font-size: .875rem;
 }
 
 .site-footer__inner p {
@@ -191,23 +229,37 @@ img, svg {
 }
 
 .site--home .site-footer nav {
-  color: var(--paper);
+  color: var(--home-paper);
 }
 
 @media (max-width: 680px) {
   .site-header__inner {
-    min-height: 4.5rem;
+    min-height: 4.35rem;
     flex-wrap: wrap;
-    padding-block: 1.1rem .9rem;
+    gap: .75rem 1rem;
+    padding-block: 1.05rem .9rem;
+  }
+
+  .brand {
+    font-size: 1.45rem;
+  }
+
+  .brand img {
+    width: 1.85rem;
+    height: 1.85rem;
   }
 
   .site-nav {
     flex: 1 0 100%;
-    padding-top: .2rem;
+    padding-top: .13rem;
+  }
+
+  .site-nav a {
+    font-size: .875rem;
   }
 
   .site-footer__inner {
-    padding-top: 1rem;
+    padding-top: 1.05rem;
   }
 }
 
