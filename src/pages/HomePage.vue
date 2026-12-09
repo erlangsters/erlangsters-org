@@ -12,7 +12,7 @@ const destinations = [
   <section class="home site-width" aria-labelledby="home-title">
     <div class="home__content">
       <p class="eyebrow home__eyebrow">A developer community</p>
-      <h1 id="home-title" class="home__title">Tools for<br><em>the BEAM.</em></h1>
+      <h1 id="home-title" class="home__title">Crafted for<br><em>the BEAM.</em></h1>
       <p class="home__intro">
         We build open-source libraries and tools for <span class="home__keep">Erlang and Elixir.</span>
         Linux, macOS, and Windows are all <span class="home__keep">first-class</span> platforms.

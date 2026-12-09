@@ -26,7 +26,7 @@ watch(() => route.path, async (path, oldPath) => {
           <img src="/brand/mark.svg" alt="" width="29" height="29">
           <span>Erlangsters</span>
         </RouterLink>
-        <a v-if="isHome" class="site-header__github" href="https://github.com/erlangsters">GitHub</a>
+        <RouterLink v-if="isHome" class="site-header__github" :to="{ name: 'community', hash: '#contribute' }">Join us</RouterLink>
         <nav v-else class="site-nav" aria-label="Main navigation">
           <RouterLink v-for="destination in destinations" :key="destination.name" :to="{ name: destination.name }">
             {{ destination.label }}
@@ -42,7 +42,7 @@ watch(() => route.path, async (path, oldPath) => {
     <footer class="site-footer">
       <div class="site-footer__inner site-width">
         <p>© 2026 Erlangsters</p>
-        <p class="site-footer__sponsor">Sponsored by Byteplug LLC</p>
+        <p class="site-footer__sponsor">Built in the open.</p>
         <nav aria-label="Footer">
           <a href="https://github.com/erlangsters">GitHub</a>
           <a href="mailto:contact@erlangsters.org">Email</a>
